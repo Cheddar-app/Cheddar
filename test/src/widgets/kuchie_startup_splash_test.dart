@@ -25,21 +25,26 @@ void main() {
 
   String imageAsset(Image image) => (image.image as ExactAssetImage).assetName;
 
-  testWidgets('uses a still while loading with Reduce Motion', (tester) async {
+  testWidgets('shows Cheddar artwork while loading', (tester) async {
     final semantics = tester.ensureSemantics();
     await show(tester, ready: false, reduceMotion: true);
-    expect(tester.widgetList<Image>(find.byType(Image)).map(imageAsset), [
-      'assets/kuchie/splash/kiri-loading.png',
-    ]);
-    expect(find.bySemanticsLabel('Loading Kuchie'), findsOneWidget);
-
-    await show(tester, ready: true, reduceMotion: true);
-    expect(find.byType(Image), findsNothing);
-    expect(find.bySemanticsLabel('Startup destination'), findsOneWidget);
+    expect(
+      tester.widgetList<Image>(find.byType(Image)).map(imageAsset),
+      ['assets/kuchie/splash/cheddar-launch.jpg'],
+    );
+    expect(find.bySemanticsLabel('Loading Cheddar'), findsOneWidget);
     semantics.dispose();
   });
 
-  testWidgets('does not replay the greeting when it mounts already ready', (
+  testWidgets('skips the splash when Reduce Motion is enabled and ready', (
+    tester,
+  ) async {
+    await show(tester, ready: true, reduceMotion: true);
+    expect(find.byType(Image), findsNothing);
+    expect(find.bySemanticsLabel('Startup destination'), findsOneWidget);
+  });
+
+  testWidgets('does not show the splash when it mounts already ready', (
     tester,
   ) async {
     await show(tester, ready: true);
@@ -47,20 +52,18 @@ void main() {
     expect(find.byWidget(destination), findsOneWidget);
   });
 
-  testWidgets('starts the reading loop before the greeting', (tester) async {
+  testWidgets('fades from Cheddar artwork to the app when ready', (
+    tester,
+  ) async {
     await show(tester, ready: false);
     expect(
       tester.widgetList<Image>(find.byType(Image)).map(imageAsset),
-      contains('assets/kuchie/splash/kiri-loading.webp'),
+      contains('assets/kuchie/splash/cheddar-launch.jpg'),
     );
-    expect(find.byWidget(destination), findsNothing);
 
     await show(tester, ready: true);
-    expect(
-      tester.widgetList<Image>(find.byType(Image)).map(imageAsset),
-      contains('assets/kuchie/splash/kiri-ready.webp'),
-    );
-    await show(tester, ready: true, reduceMotion: true);
+    expect(find.byType(Image), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 200));
     expect(find.byType(Image), findsNothing);
     expect(find.byWidget(destination), findsOneWidget);
   });

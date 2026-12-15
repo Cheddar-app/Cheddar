@@ -1,10 +1,10 @@
-# Kuchie Local extensions
+# Cheddar local extensions
 
 From **Browse → Extensions**, open **Extension stores** and add the store URL. You can also import a `.kuchie-source` or `.json` package from Files. Install the extension and open it from **Browse → Sources**. Choose **Save to device** on a chapter to keep its pages locally.
 
 ## Mihon extension stores
 
-Kuchie reads the same extension stores as [Mihon](https://github.com/mihonapp/mihon). Paste any store link Mihon accepts:
+Cheddar reads the same extension stores as [Mihon](https://github.com/mihonapp/mihon). Paste any store link Mihon accepts:
 
 | Store format | Example link |
 | --- | --- |
@@ -13,30 +13,30 @@ Kuchie reads the same extension stores as [Mihon](https://github.com/mihonapp/mi
 | Legacy `index.min.json` with `repo.json` | `https://raw.githubusercontent.com/suwayomi/tachiyomi-extension/repo/index.min.json` |
 | `mihon://` or `tachiyomi://add-repo?url=…` links | opened from a store website |
 
-Gzipped indexes and stores that keep their list behind `extensionListUrl` work as well. See the [compatibility report](extension-compatibility.md) for how Kuchie was tested against 80 public stores. Install a package, then choose a source and language from **Browse → Sources**. Kuchie keeps the APK in the Local profile and runs it through [M-Extension-Server](https://github.com/kodjodevf/M-Extension-Server). Extension compatibility depends on the Android APIs and services each source uses. Sources behind Cloudflare challenges are solved in a hidden WebView, as Mihon does, and sources that need configuration (a server address, a login, a language) have their own **Source settings** in the source's **⋯** menu.
+Gzipped indexes and stores that keep their list behind `extensionListUrl` work as well. See the [compatibility report](extension-compatibility.md) for how Cheddar was tested against 80 public stores. Install a package, then choose a source and language from **Browse → Sources**. Cheddar keeps the APK in the Local profile and runs it through [M-Extension-Server](https://github.com/kodjodevf/M-Extension-Server). Extension compatibility depends on the Android APIs and services each source uses. Sources behind Cloudflare challenges are solved in a hidden WebView, as Mihon does, and sources that need configuration (a server address, a login, a language) have their own **Source settings** in the source's **⋯** menu.
 
-### How Kuchie decides an APK is safe
+### How Cheddar checks extension APKs
 
-Kuchie follows Mihon's trust model and checks it before any extension code runs:
+Cheddar follows Mihon's trust model and checks each APK before any extension code runs:
 
 - Store indexes, APKs and icons load over HTTPS only. Plain HTTP is accepted for `127.0.0.1` in debug builds, for the QA fixtures.
 - Every store publishes a signing key, the SHA-256 of the certificate it signs APKs with.
-- Kuchie verifies each APK's Android signature (APK Signature Scheme v2 or v3): the signature over the signed data, the certificate's key, and the digest of the whole archive. A modified APK is always refused. APKs signed only with the legacy v1 scheme are not supported.
-- An APK signed by anyone other than the store's key is *untrusted*, as in Mihon. Kuchie shows its signer's fingerprint and installs it only if you choose to trust it; that trust covers that one version of that extension. Stores that publish no key, or a key that is not a SHA-256, work the same way.
-- Like Mihon, Kuchie lists manga extensions built for extension-lib 1.4 or 1.6 only; anime extensions from Aniyomi stores are left out.
+- Cheddar verifies each APK's Android signature (APK Signature Scheme v2 or v3): the signature over the signed data, the certificate's key, and the digest of the whole archive. A modified APK is always refused. APKs signed only with the legacy v1 scheme are not supported.
+- An APK signed by anyone other than the store's key is *untrusted*, as in Mihon. Cheddar shows its signer's fingerprint and installs it only if you choose to trust it; that trust covers that one version of that extension. Stores that publish no key, or a key that is not a SHA-256, work the same way.
+- Like Mihon, Cheddar lists manga extensions built for extension-lib 1.4 or 1.6 only; anime extensions from Aniyomi stores are left out.
 - A store that starts signing with a different key is treated as a different store; refreshing it fails until you remove it and add it again.
 - An extension ID installed from one store cannot be replaced by a package from another store.
 - Downloads have size limits, redirects are HTTPS-only and limited to five, and the installed APK is re-hashed before each use.
 
 The iPhone device build uses the embedded OpenJDK Zero runtime. Run `ios/MihonRuntime/prepare.sh` before building for a device that needs APK support. For simulator development, `tool/qa/extension_runtime_host.sh` runs the backend on the Mac's loopback address and the Kuchie debug build connects to it. See the [XCUITest setup](../ios/ReaderGestureTests/README.md) for launch variables.
 
-## Kuchie feeds
+## Legacy Kuchie feed format
 
 Kuchie v1 packages declare a JSON catalog URL. Each feed links to the next level.
 
 ## Try the sample
 
-Run the fixture from the Kuchie checkout with Python 3. The sample uses HTTP loopback, which Kuchie enables in debug builds.
+Run the fixture from the Cheddar checkout with Python 3. The sample uses HTTP loopback, which Cheddar enables in debug builds.
 
 ```sh
 python3 tool/qa/local_source.py --export-cbz /tmp/Kuchie-Local-QA.cbz \
@@ -85,4 +85,4 @@ The package uses the same ID, name, version, and language as its index entry. An
 | Chapters | `{"chapters":[{"id":"chapter-01","title":"Chapter 01","pages":"chapter-01/pages.json"}]}` |
 | Pages | `{"pages":["page-01.png","page-02.png"]}` |
 
-Catalog entries can also include `description` and `cover`. Relative links resolve against the feed that contains them. Return page links in reading order. Keep feed links on the catalog origin and make each URL respond directly. Kuchie uses GET without source-defined request headers and does not follow redirects.
+Catalog entries can also include `description` and `cover`. Relative links resolve against the feed that contains them. Return page links in reading order. Keep feed links on the catalog origin and make each URL respond directly. Cheddar uses GET without source-defined request headers and does not follow redirects.

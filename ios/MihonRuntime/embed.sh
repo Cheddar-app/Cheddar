@@ -11,7 +11,7 @@ if [ "${PLATFORM_NAME:-}" = iphonesimulator ]; then
 fi
 [ "${PLATFORM_NAME:-}" = iphoneos ] || exit 0
 prepared="${SRCROOT}/MihonRuntime/.prepared"
-resource_dir="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/KuchieMihonRuntime"
+resource_dir="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CheddarMihonRuntime"
 framework_dir="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenJDKRuntime.framework"
 
 if [ ! -f "$prepared/runtime/KuchieExtensionRuntime.jar" ] ||

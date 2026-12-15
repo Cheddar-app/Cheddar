@@ -1,0 +1,92 @@
+name: Test IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      BUILD_TAG: test-v${{ github.run_number }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Read app version and create test release tag
+        id: version
+        run: |
+          version="$(sed -n 's/^version: *\\([^+]*\\).*/\\1/p' pubspec.yaml)"
+          build="$(sed -n 's/^version: .*+\\([0-9]*\\).*/\\1/p' pubspec.yaml)"
+          tag="test-v${version}-${build}-${GITHUB_RUN_NUMBER}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          git tag "$tag"
+          git push origin "$tag"
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Read the Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          cache: true
+
+      - name: Generate code
+        run: tool/bootstrap
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Prepare the extension runtime
+        run: ios/MihonRuntime/prepare.sh
+
+      - name: Build the app (release, unsigned)
+        run: flutter build ios --release --no-codesign
+
+      - name: Verify the extension runtime is in the app
+        run: |
+          test -f build/ios/iphoneos/Runner.app/Frameworks/OpenJDKRuntime.framework/OpenJDKRuntime
+          test -f build/ios/iphoneos/Runner.app/CheddarMihonRuntime/KuchieExtensionRuntime.jar
+
+      - name: Package the IPA
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/Cheddar.app
+          (cd dist && zip -qry "Cheddar-${TAG}-unsigned.ipa" Payload)
+          shasum -a 256 "dist/Cheddar-${TAG}-unsigned.ipa" > "dist/Cheddar-${TAG}-unsigned.ipa.sha256"
+
+      - name: Create test release and attach IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --title "Cheddar Test Build $TAG" \
+            --notes "Pre-release test build of Cheddar. This is an unsigned IPA for testing, not a production App Store release.
+
+          ## Source code and licenses
+
+          Built from the exact source commit selected for this workflow run.
+
+          - [MPL-2.0 license](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/LICENSE)
+          - [Third-party notices](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/NOTICE.md)
+          - [Bundled license texts](https://github.com/$GITHUB_REPOSITORY/tree/$TAG/assets/licenses)
+          - [iOS extension runtime notices](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/ios/MihonRuntime/THIRD_PARTY_NOTICES.md)
+
+          The MPL applies to covered files and their modifications; third-party components may have separate license terms." \
+            --prerelease
+          gh release upload "$TAG" dist/Cheddar-*.ipa*

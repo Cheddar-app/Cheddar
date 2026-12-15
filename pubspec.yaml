@@ -1,5 +1,5 @@
 name: kuchie
-description: Cheddar is an iOS manga and webtoon reader with local and Suwayomi server collections.
+description: Cheddar is an iOS comic reader with a personal library, offline reading and optional Suwayomi sync.
 
 publish_to: "none"
 version: 2.4.1+12

@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/Default.png" width="120" alt="Kuchie app icon">
+  <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/Default.png" width="120" alt="Cheddar app icon">
 </p>
 
-<h1 align="center">Kuchie</h1>
+<h1 align="center">Cheddar</h1>
 
 <p align="center">
   An iPhone reader for manga and webtoons, with Apple Liquid Glass controls on iOS 26.
 </p>
 
 <p align="center">
-  <a href="https://github.com/kuchie-app/Kuchie/actions/workflows/ci.yml"><img src="https://github.com/kuchie-app/Kuchie/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/kuchie-app/Kuchie/releases/latest"><img src="https://img.shields.io/github/v/release/kuchie-app/Kuchie" alt="Latest release"></a>
+  <a href="https://github.com/kasekruger-png/Cheddar/actions/workflows/ci.yml"><img src="https://github.com/kasekruger-png/Cheddar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/kasekruger-png/Cheddar/releases/latest"><img src="https://img.shields.io/github/v/release/kuchie-app/Cheddar" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0"></a>
   <img src="https://img.shields.io/badge/platform-iOS-lightgrey" alt="Platform: iOS">
 </p>
@@ -18,9 +18,9 @@
 ---
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d2df2f42-8966-4d7b-a0a3-b2f3d2be9670" />
 
-Kuchie keeps your library, history and downloads on your iPhone. Import CBZ/ZIP archives and image folders from Files, add Kuchie extension repositories, or add any [Mihon extension store](docs/local-extensions.md#mihon-extension-stores).
+Cheddar keeps your library, history and downloads on your iPhone. Import CBZ/ZIP archives and image folders from Files, add Cheddar extension repositories, or add any [Mihon extension store](docs/local-extensions.md#mihon-extension-stores).
 
-If you run a [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server) server, **Sync** keeps it and the iPhone alike: library, progress, bookmarks and more, with downloads stored on the server. Kuchie still works fully without it. See [Sync with Suwayomi](docs/sync.md).
+If you run a [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server) server, **Sync** keeps it and the iPhone alike: library, progress, bookmarks and more, with downloads stored on the server. Cheddar still works fully without it. See [Sync with Suwayomi](docs/sync.md).
 
 ## Features
 
@@ -30,24 +30,24 @@ If you run a [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server) server, **S
 - **Updates and history**, with resume-where-you-left-off.
 - **Offline**: save chapters to the device, with download progress in Live Activities and the Dynamic Island.
 - **Sync with Suwayomi**: two-way sync of library, categories, progress, history, bookmarks, ratings, tags, notes and reader settings; downloads on the server; reading through the server; trackers through the server. See [docs/sync.md](docs/sync.md).
-- **Extensions**: Mihon stores (Keiyoushi, Suwayomi, Yūzōnō and others), Kuchie repositories, and imported packages. Every APK is checked against its store's signing key before it runs; see [how Kuchie decides an APK is safe](docs/local-extensions.md#how-kuchie-decides-an-apk-is-safe).
+- **Extensions**: Mihon stores (Keiyoushi, Suwayomi, Yūzōnō and others), Cheddar repositories, and imported packages. Every APK is checked against its store's signing key before it runs; see [how Cheddar decides an APK is safe](docs/local-extensions.md#how-kuchie-decides-an-apk-is-safe).
 - **Appearance**: themes, pure black, Liquid Glass, alternate Home Screen icons, and 20+ languages.
 
 ## Install
 
-Kuchie is distributed as an unsigned IPA on the [Releases](https://github.com/kuchie-app/Kuchie/releases) page.
+Cheddar is distributed as an unsigned IPA on the [Releases](https://github.com/kasekruger-png/Cheddar/releases) page.
 
-1. Download `Kuchie-vX.Y.Z-unsigned.ipa` and check it against the `.sha256` file next to it.
+1. Download `Cheddar-vX.Y.Z-unsigned.ipa` and check it against the `.sha256` file next to it.
 2. Sign and install it with your own Apple ID or developer team, for example with [AltStore](https://altstore.io), [SideStore](https://sidestore.io) or Xcode.
 
-Kuchie needs iOS 15 or later. Liquid Glass controls need iOS 26; earlier versions use the standard controls.
+Cheddar needs iOS 15 or later. Liquid Glass controls need iOS 26; earlier versions use the standard controls.
 
 ## Getting started
 
-1. Open Kuchie and tap **Start here**, then **Import manga** from Files, or **Browse → Extensions → Extension stores → +** to add a store link. Details are in [Local extensions](docs/local-extensions.md).
+1. Open Cheddar and tap **Start here**, then **Import manga** from Files, or **Browse → Extensions → Extension stores → +** to add a store link. Details are in [Local extensions](docs/local-extensions.md).
 2. Have a Suwayomi server? Pick **Add a server** instead, or later go to **More → Sync**, and enter its address (for example `http://192.168.1.10:4567`) or tap **Search my network**. No-auth, basic and UI-login servers work. See [Sync with Suwayomi](docs/sync.md).
 
-Kuchie uses the bundle ID `app.kuchie.reader` with its own settings, credentials and offline files.
+Cheddar uses the bundle ID `cheddar.reader` with its own settings, credentials and offline files.
 
 ## Build from source
 
@@ -68,7 +68,7 @@ ios/MihonRuntime/prepare.sh
 flutter build ios
 ```
 
-Builds without the runtime still support Kuchie repositories, file imports and Sync with a Suwayomi server. See [the runtime notes](ios/MihonRuntime/README.md) before distributing a build that includes it.
+Builds without the runtime still support Cheddar repositories, file imports and Sync with a Suwayomi server. See [the runtime notes](ios/MihonRuntime/README.md) before distributing a build that includes it.
 
 ### Release configuration
 
@@ -76,9 +76,9 @@ Release links default to this repository. A fork can point them elsewhere with `
 
 | Define | Default |
 | --- | --- |
-| `KUCHIE_PROJECT_URL` | `https://github.com/kuchie-app/Kuchie` |
-| `KUCHIE_RELEASES_URL` | `https://github.com/kuchie-app/Kuchie/releases` |
-| `KUCHIE_RELEASE_API_URL` | `https://api.github.com/repos/kuchie-app/Kuchie/releases/latest` |
+| `KUCHIE_PROJECT_URL` | `https://github.com/kasekruger-png/Cheddar` |
+| `KUCHIE_RELEASES_URL` | `https://github.com/kasekruger-png/Cheddar/releases` |
+| `KUCHIE_RELEASE_API_URL` | `https://api.github.com/repos/kasekruger-png/Cheddar/releases/latest` |
 | `KUCHIE_PRIVACY_URL`, `KUCHIE_TRANSLATIONS_URL` | not set (the links are hidden) |
 
 The update check reads GitHub's `tag_name` (`vX.Y.Z`) and `html_url` fields.
@@ -126,8 +126,8 @@ git tag v1.0.0 && git push origin v1.0.0
 
 ## Known limitations
 
-- **Mihon APK extensions** run in an embedded JVM, not on Android. Kuchie was tested against 80 public stores and 211 random extensions, with Suwayomi-Server as a reference: every failure left is one the extension, its site or its store has elsewhere too (dead sites, corrupt APKs, extensions built for Mihon forks). See the [compatibility report](docs/extension-compatibility.md).
-- Some extensions apply a changed setting only after Kuchie restarts, as in Mihon.
+- **Mihon APK extensions** run in an embedded JVM, not on Android. Cheddar was tested against 80 public stores and 211 random extensions, with Suwayomi-Server as a reference: every failure left is one the extension, its site or its store has elsewhere too (dead sites, corrupt APKs, extensions built for Mihon forks). See the [compatibility report](docs/extension-compatibility.md).
+- Some extensions apply a changed setting only after Cheddar restarts, as in Mihon.
 - Apple Translation needs iOS 18 and does not run in the iOS Simulator. On earlier iOS versions, translate pages with Google Cloud or AI Translate.
 - Android and web launch projects can be added to the shared Flutter source later; the checked-in target is iOS.
 

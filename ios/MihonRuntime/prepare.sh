@@ -2,7 +2,7 @@
 set -eu
 
 source_dir="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
-archives="${KUCHIE_EXTENSION_ARCHIVES:-$source_dir/.archives}"
+archives="${CHEDDAR_EXTENSION_ARCHIVES:-$source_dir/.archives}"
 release='https://github.com/1Selxo/Mangatan/releases/download/embedded-openjdk-ios13-v16'
 java_home="${JAVA_HOME:-}"
 if [ -z "$java_home" ]; then
@@ -73,4 +73,4 @@ mv "$prepared" "$source_dir/.prepared"
 # track: without this, an incremental build after the first one keeps the
 # bridge compiled without OpenJDK while still embedding the framework.
 touch "$source_dir/../Runner/MihonRuntimeBridge.mm"
-echo 'Prepared arm64 iOS extension runtime for Kuchie.'
+echo 'Prepared arm64 iOS extension runtime for Cheddar.'

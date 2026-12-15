@@ -11,4 +11,4 @@ const kDebounceDuration = Duration(milliseconds: 500);
 
 const kPositionPlaceholder = -1;
 
-const kAppName = 'Kuchie';
+const kAppName = 'Cheddar';

@@ -82,4 +82,22 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "Cheddar ${TAG#v}" --generate-notes
           fi
+
+          # Keep GitHub's generated release notes and append the source/license
+          # information recipients need when they download the executable IPA.
+          gh release view "$TAG" --json body --jq .body > dist/release-notes.md
+          cat >> dist/release-notes.md <<EOF
+
+          ## Source code and licenses
+
+          This release is built from the source at [Cheddar $TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG).
+
+          - [MPL-2.0 license](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/LICENSE)
+          - [Third-party notices](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/NOTICE.md)
+          - [Bundled license texts](https://github.com/$GITHUB_REPOSITORY/tree/$TAG/assets/licenses)
+          - [iOS extension runtime notices](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/ios/MihonRuntime/THIRD_PARTY_NOTICES.md)
+
+          The MPL applies to covered files and their modifications; third-party components may have separate license terms. See the linked notices before reusing individual components.
+          EOF
+          gh release edit "$TAG" --notes-file dist/release-notes.md
           gh release upload "$TAG" dist/Cheddar-*-unsigned.ipa* --clobber

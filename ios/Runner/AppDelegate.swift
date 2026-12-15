@@ -19,7 +19,7 @@ import workmanager_apple
       GeneratedPluginRegistrant.register(with: registry)
     }
     WorkmanagerPlugin.registerPeriodicTask(
-      withIdentifier: "app.kuchie.reader.sync",
+      withIdentifier: "cheddar.reader.sync",
       earliestBeginInSeconds: NSNumber(value: 30 * 60))
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

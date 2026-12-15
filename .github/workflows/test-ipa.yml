@@ -59,7 +59,7 @@ jobs:
       # Generate Flutter's iOS project settings and plugin registrants, but let
       # xcodebuild perform the device build with signing explicitly disabled.
       - name: Generate iOS build configuration
-        run: flutter build ios --release --config-only
+        run: flutter build ios --release --config-only --no-codesign
 
       - name: Build the app with code signing disabled
         run: |

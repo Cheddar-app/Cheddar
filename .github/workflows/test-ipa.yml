@@ -24,8 +24,8 @@ jobs:
       - name: Read app version and create test release tag
         id: version
         run: |
-          version="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)"
-          build="$(sed -n 's/^version: .*+\([0-9]*\).*/\1/p' pubspec.yaml)"
+          version="$(sed -n 's/^version: *\\([^+]*\\).*/\\1/p' pubspec.yaml)"
+          build="$(sed -n 's/^version: .*+\\([0-9]*\\).*/\\1/p' pubspec.yaml)"
           tag="test-v${version}-${build}-${GITHUB_RUN_NUMBER}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           git tag "$tag"
@@ -56,20 +56,39 @@ jobs:
       - name: Prepare the extension runtime
         run: ios/MihonRuntime/prepare.sh
 
-      - name: Build the app (release, unsigned)
-        run: flutter build ios --release --no-codesign
+      # Generate Flutter's iOS project settings and plugin registrants, but let
+      # xcodebuild perform the device build with signing explicitly disabled.
+      - name: Generate iOS build configuration
+        run: flutter build ios --release --config-only
+
+      - name: Build the app with code signing disabled
+        run: |
+          xcodebuild \
+            -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
 
       - name: Verify the extension runtime is in the app
         run: |
-          test -f build/ios/iphoneos/Runner.app/Frameworks/OpenJDKRuntime.framework/OpenJDKRuntime
-          test -f build/ios/iphoneos/Runner.app/CheddarMihonRuntime/KuchieExtensionRuntime.jar
+          APP="build/ios/DerivedData/Build/Products/Release-iphoneos/Runner.app"
+          test -d "$APP"
+          test -f "$APP/Frameworks/OpenJDKRuntime.framework/OpenJDKRuntime"
+          test -f "$APP/CheddarMihonRuntime/KuchieExtensionRuntime.jar"
 
       - name: Package the IPA
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
+          APP="build/ios/DerivedData/Build/Products/Release-iphoneos/Runner.app"
           mkdir -p dist/Payload
-          cp -R build/ios/iphoneos/Runner.app dist/Payload/Cheddar.app
+          cp -R "$APP" dist/Payload/Cheddar.app
           (cd dist && zip -qry "Cheddar-${TAG}-unsigned.ipa" Payload)
           shasum -a 256 "dist/Cheddar-${TAG}-unsigned.ipa" > "dist/Cheddar-${TAG}-unsigned.ipa.sha256"
 

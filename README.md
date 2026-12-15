@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  An iPhone-first comic reader made for building and enjoying your own digital comic collection. Organize your library, customize the reading experience, save issues for offline reading and optionally sync with a server. Cheddar also supports manga and webtoons, while keeping comics at the heart of the experience. It has its own identity and iOS experience, built on the open-source foundation of [Kuchie](https://github.com/Suwayomi/Suwayomi-Tsumiru) and the projects credited below.
+  Cheddar is an iPhone-first reader built around your personal comic collection. Bring your comics together in one library, keep track of what you’re reading, make the reading experience your own and take your collection offline. Optional extensions and server syncing give you more ways to manage your library. Manga and webtoons are supported too. Cheddar has its own identity and iOS experience, built on the open-source foundation of [Kuchie](https://github.com/Suwayomi/Suwayomi-Tsumiru) and the projects credited below.
 </p>
 
 <p align="center">
@@ -31,14 +31,14 @@ Cheddar continues the work of the open-source community it builds on. It is not 
 
 ## Features
 
-- **Made for comic reading** — enjoy page-by-page reading, smooth navigation, zoom and page actions, with left-to-right, right-to-left and vertical reading options. Continuous scrolling is available for long-form and webtoon-style pages.
+- **A better way to read** — enjoy page-by-page reading, smooth navigation, zoom and page actions, with left-to-right, right-to-left and vertical reading options. Continuous scrolling is available for long-form and webtoon-style pages.
+- **Build your collection** — organize comics with categories, filters, sorting, unread badges, search, duplicate finder, ratings, notes and tags.
+- **Never lose your place** — reading history, updates and resume support.
+- **Your comics, anywhere** — save chapters to your iPhone, with download progress shown in Live Activities and the Dynamic Island.
+- **Expand your collection** — use Mihon-compatible stores (including Keiyoushi, Suwayomi and Yūzōnō), Cheddar repositories and imported packages. APKs are checked against their store's signing key before execution. Read [how extension packages are checked](docs/local-extensions.md#how-kuchie-decides-an-apk-is-safe).
+- **Sync when you want to** — keep library, categories, progress, history, bookmarks, ratings, tags, notes and reader settings in sync with an optional Suwayomi server. Server downloads, server-based reading and trackers are supported too. See [Sync with Suwayomi](docs/sync.md).
 - **Optional page translation** — translate text on supported comic and manga pages into your language, displayed over the page in its own speech bubble. Choose Apple Translation on-device (iOS 18+, processing stays on the iPhone), Google Cloud Vision and Translation, or AI Translate with Gemini, ChatGPT, Claude, DeepSeek, OpenRouter, Groq and OpenAI-compatible services. Cloud and AI providers use your own API key, stored in the keychain.
-- **Your library, your way** — categories, filters, sorting, unread badges, search, duplicate finder, ratings, notes and tags.
-- **Pick up where you left off** — reading history, updates and resume support.
-- **Read offline** — save chapters to your iPhone, with download progress shown in Live Activities and the Dynamic Island.
-- **Optional Suwayomi sync** — keep library, categories, progress, history, bookmarks, ratings, tags, notes and reader settings in sync. Server downloads, server-based reading and trackers are supported too. See [Sync with Suwayomi](docs/sync.md).
-- **Bring your extension sources** — use Mihon-compatible stores (including Keiyoushi, Suwayomi and Yūzōnō), Cheddar repositories and imported packages. APKs are checked against their store's signing key before execution. Read [how extension packages are checked](docs/local-extensions.md#how-kuchie-decides-an-apk-is-safe).
-- **Make it yours** — themes, pure-black appearance, Liquid Glass controls on supported iOS versions and more than 20 languages.
+- **Make it yours** — choose from themes, pure-black appearance, Liquid Glass controls on supported iOS versions and more than 20 languages.
 
 ## Install
 

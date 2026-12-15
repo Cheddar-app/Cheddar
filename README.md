@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  An iPhone-first comic and manga reader built around a personal library, flexible reading, offline access and optional server sync. Cheddar has its own identity and iOS experience, while building on the open-source foundation of [Kuchie](https://github.com/Suwayomi/Suwayomi-Tsumiru) and the projects credited below.
+  An iPhone-first comic reader made for building and enjoying your own digital comic collection. Organize your library, customize the reading experience, save issues for offline reading and optionally sync with a server. Cheddar also supports manga and webtoons, while keeping comics at the heart of the experience. It has its own identity and iOS experience, built on the open-source foundation of [Kuchie](https://github.com/Suwayomi/Suwayomi-Tsumiru) and the projects credited below.
 </p>
 
 <p align="center">
@@ -25,14 +25,14 @@
 
 ## The Cheddar approach
 
-Cheddar is designed to make reading feel at home on iPhone. Keep your collection on your device, bring in comics from Files, choose how you read, and decide whether you want to connect a server. A Suwayomi connection is optional: the local library and reader remain useful on their own.
+Cheddar is built around the feeling of having your comic collection in one place. Bring your comics into a personal library, keep track of what you are reading, choose the page layout and reading direction that works for each series, and save titles for offline reading. You can use Cheddar as a standalone reader or connect a Suwayomi server when you want extensions and syncing. Manga and webtoons are supported too, but the goal is a great home for your comics.
 
 Cheddar continues the work of the open-source community it builds on. It is not a claim of authorship over Kuchie or its upstream components. See [Credits](#credits) and [NOTICE](NOTICE.md) for the people and projects behind the foundation.
 
 ## Features
 
-- **A reader that adapts to you** — paged reading in right-to-left, left-to-right or vertical directions, plus continuous webtoon mode, chapter navigation, zoom and page actions.
-- **Translation tools** — translate manga, manhwa, manhua and comic page text into your language, displayed over the page in its own speech bubble. Choose Apple Translation on-device (iOS 18+, processing stays on the iPhone), Google Cloud Vision and Translation, or AI Translate with Gemini, ChatGPT, Claude, DeepSeek, OpenRouter, Groq and OpenAI-compatible services. Cloud and AI providers use your own API key, stored in the keychain.
+- **Made for comic reading** — enjoy page-by-page reading, smooth navigation, zoom and page actions, with left-to-right, right-to-left and vertical reading options. Continuous scrolling is available for long-form and webtoon-style pages.
+- **Optional page translation** — translate text on supported comic and manga pages into your language, displayed over the page in its own speech bubble. Choose Apple Translation on-device (iOS 18+, processing stays on the iPhone), Google Cloud Vision and Translation, or AI Translate with Gemini, ChatGPT, Claude, DeepSeek, OpenRouter, Groq and OpenAI-compatible services. Cloud and AI providers use your own API key, stored in the keychain.
 - **Your library, your way** — categories, filters, sorting, unread badges, search, duplicate finder, ratings, notes and tags.
 - **Pick up where you left off** — reading history, updates and resume support.
 - **Read offline** — save chapters to your iPhone, with download progress shown in Live Activities and the Dynamic Island.
@@ -51,7 +51,7 @@ Cheddar requires iOS 15 or later. Liquid Glass controls require iOS 26 or later;
 
 ## Get started
 
-1. Open Cheddar and tap **Start here**. Import comics or manga from Files, or go to **Browse → Extensions → Extension stores → +** to add a store. See [Local extensions](docs/local-extensions.md).
+1. Open Cheddar and tap **Start here**. Bring comics into your library from Files, or go to **Browse → Extensions → Extension stores → +** to add a store. You can also use supported sources for manga and webtoons. See [Local extensions](docs/local-extensions.md).
 2. To connect a Suwayomi server, choose **Add a server** during setup or open **More → Sync** later. Enter its address (for example `http://192.168.1.10:4567`) or use **Search my network**. No-auth, basic and UI-login servers are supported. See [Sync with Suwayomi](docs/sync.md).
 
 Cheddar uses the bundle ID `cheddar.reader` and keeps its app settings, credentials and offline files separate.

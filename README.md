@@ -83,12 +83,12 @@ Release links default to this repository. A fork can point them elsewhere with `
 
 | Define | Default |
 | --- | --- |
-| `KUCHIE_PROJECT_URL` | `https://github.com/kasekruger-png/Cheddar` |
-| `KUCHIE_RELEASES_URL` | `https://github.com/kasekruger-png/Cheddar/releases` |
-| `KUCHIE_RELEASE_API_URL` | `https://api.github.com/repos/kasekruger-png/Cheddar/releases/latest` |
-| `KUCHIE_PRIVACY_URL`, `KUCHIE_TRANSLATIONS_URL` | not set (the links are hidden) |
+| `CHEDDAR_PROJECT_URL` | `https://github.com/kasekruger-png/Cheddar` |
+| `CHEDDAR_RELEASES_URL` | `https://github.com/kasekruger-png/Cheddar/releases` |
+| `CHEDDAR_RELEASE_API_URL` | `https://api.github.com/repos/kasekruger-png/Cheddar/releases/latest` |
+| `CHEDDAR_PRIVACY_URL`, `CHEDDAR_TRANSLATIONS_URL` | not set (the links are hidden) |
 
-These legacy define names are retained for compatibility with the inherited code. The update check reads GitHub's `tag_name` (`vX.Y.Z`) and `html_url` fields.
+These Cheddar-specific define names configure the app's project and release links. The update check reads GitHub's `tag_name` (`vX.Y.Z`) and `html_url` fields.
 
 ## Project layout
 

@@ -24,8 +24,8 @@ jobs:
       - name: Read app version and create test release tag
         id: version
         run: |
-          version="$(sed -n 's/^version: *\\([^+]*\\).*/\\1/p' pubspec.yaml)"
-          build="$(sed -n 's/^version: .*+\\([0-9]*\\).*/\\1/p' pubspec.yaml)"
+          version="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)"
+          build="$(sed -n 's/^version: .*+\([0-9]*\).*/\1/p' pubspec.yaml)"
           tag="test-v${version}-${build}-${GITHUB_RUN_NUMBER}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           git tag "$tag"

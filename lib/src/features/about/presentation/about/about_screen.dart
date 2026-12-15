@@ -200,24 +200,24 @@ class AboutScreen extends HookConsumerWidget {
                         title: context.l10n.clientVersion,
                         value: "v${packageInfo.version}",
                       ),
-                      if (KuchieLinks.releaseNotes.isNotEmpty)
+                      if (CheddarLinks.releaseNotes.isNotEmpty)
                         ListTile(
                         title: Text(context.l10n.whatsNew),
                         onTap: () async {
                           await launchUrlInWeb(
                             context,
-                            KuchieLinks.releaseNotes,
+                            CheddarLinks.releaseNotes,
                             toast,
                           );
                         },
                       ),
-                      if (KuchieLinks.translations.isNotEmpty)
+                      if (CheddarLinks.translations.isNotEmpty)
                         ListTile(
                         title: Text(context.l10n.helpTranslate),
                         onTap: () async {
                           await launchUrlInWeb(
                             context,
-                            KuchieLinks.translations,
+                            CheddarLinks.translations,
                             toast,
                           );
                         },
@@ -240,12 +240,12 @@ class AboutScreen extends HookConsumerWidget {
                                   toast: toast,
                                 ),
                         ),
-                      if (KuchieLinks.privacyPolicy.isNotEmpty)
+                      if (CheddarLinks.privacyPolicy.isNotEmpty)
                         ListTile(
                         title: Text(context.l10n.privacyPolicy),
                         onTap: () => launchUrlInWeb(
                           context,
-                          KuchieLinks.privacyPolicy,
+                          CheddarLinks.privacyPolicy,
                           toast,
                         ),
                       ),
@@ -299,11 +299,11 @@ class AboutScreen extends HookConsumerWidget {
                     child: Wrap(
                       alignment: WrapAlignment.spaceEvenly,
                       children: [
-                        if (KuchieLinks.project.isNotEmpty)
+                        if (CheddarLinks.project.isNotEmpty)
                           MediaLaunchButton(
-                          title: context.l10n.githubKuchie,
+                          title: 'GitHub',
                           icon: Icon(BrandIcons.github),
-                          url: KuchieLinks.project,
+                          url: CheddarLinks.project,
                           toast: toast,
                         ),
                         if ((about?.github).isNotBlank)

@@ -25,7 +25,7 @@
 
 ## The Cheddar approach
 
-Cheddar is built around the feeling of having your comic collection in one place. Bring your comics into a personal library, keep track of what you are reading, choose the page layout and reading direction that works for each series, and save titles for offline reading. You can use Cheddar as a standalone reader or connect a Suwayomi server when you want extensions and syncing. Manga and webtoons are supported too, but the goal is a great home for your comics.
+Cheddar is built around the feeling of having your comic collection in one place. Bring your comics into a personal library, keep track of what you are reading, choose the page layout and reading direction that works for each series, and save titles for offline reading. You can use Cheddar as a standalone reader or connect to a server when you want extensions and syncing. Manga and webtoons are supported too, but the main focus is creating a great home for your comics.
 
 Cheddar continues the work of the open-source community it builds on. It is not a claim of authorship over Kuchie or its upstream components. See [Credits](#credits) and [NOTICE](NOTICE.md) for the people and projects behind the foundation.
 

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/kasekruger-png/Cheddar/actions/workflows/ci.yml"><img src="https://github.com/kasekruger-png/Cheddar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/kasekruger-png/Cheddar/releases/latest"><img src="https://img.shields.io/github/v/release/kuchie-app/Cheddar" alt="Latest release"></a>
+  <a href="https://github.com/kasekruger-png/Cheddar/releases/latest"><img src="https://img.shields.io/github/v/release/kasekruger-png/Cheddar" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0"></a>
   <img src="https://img.shields.io/badge/platform-iOS-lightgrey" alt="Platform: iOS">
 </p>
@@ -137,7 +137,7 @@ Issues and pull requests are welcome. Run `flutter analyze` and `flutter test` b
 
 ## Credits
 
-Kuchie stands on the work of these projects and their contributors:
+Cheddar builds on the work of these projects and their contributors:
 
 - [Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru): the Flutter client Kuchie is based on (MPL-2.0), and [Suwayomi-Server](https://github.com/Suwayomi/Suwayomi-Server), which Kuchie syncs with.
 - [Mihon](https://github.com/mihonapp/mihon) and the Tachiyomi community: the extension store formats, the extension API and the signing-key trust model Kuchie follows.
@@ -152,4 +152,4 @@ Kuchie stands on the work of these projects and their contributors:
 
 ## License
 
-Kuchie is licensed under the [Mozilla Public License 2.0](LICENSE). See [NOTICE](NOTICE.md) for source and asset attribution, and the third-party licenses in [`assets/licenses/`](assets/licenses/), [`third_party/`](third_party/) and [`ios/MihonRuntime/THIRD_PARTY_NOTICES.md`](ios/MihonRuntime/THIRD_PARTY_NOTICES.md).
+Cheddar is licensed under the [Mozilla Public License 2.0](LICENSE). See [NOTICE](NOTICE.md) for source and asset attribution, and the third-party licenses in [`assets/licenses/`](assets/licenses/), [`third_party/`](third_party/) and [`ios/MihonRuntime/THIRD_PARTY_NOTICES.md`](ios/MihonRuntime/THIRD_PARTY_NOTICES.md).

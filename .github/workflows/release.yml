@@ -73,7 +73,7 @@ jobs:
           mkdir -p dist/Payload
           cp -R build/ios/iphoneos/Runner.app dist/Payload/Cheddar.app
           (cd dist && zip -qry "Cheddar-$TAG-unsigned.ipa" Payload)
-          shasum -a 256 "dist/Cheddar-$TAG-unsigned.ipa" > "dist/Kuchie-$TAG-unsigned.ipa.sha256"
+          shasum -a 256 "dist/Cheddar-$TAG-unsigned.ipa" > "dist/Cheddar-$TAG-unsigned.ipa.sha256"
 
       - name: Attach to the GitHub release
         env:

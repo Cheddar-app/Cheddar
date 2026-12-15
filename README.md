@@ -5,7 +5,7 @@
 <h1 align="center">Cheddar</h1>
 
 <p align="center">
-  An iPhone reader for manga and webtoons, with Apple Liquid Glass controls on iOS 26.
+  An iPhone reader for your comics, with Apple Liquid Glass controls and modern design on iOS 27.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 ---
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d2df2f42-8966-4d7b-a0a3-b2f3d2be9670" />
 
-Cheddar keeps your library, history and downloads on your iPhone. Import CBZ/ZIP archives and image folders from Files, add Cheddar extension repositories, or add any [Mihon extension store](docs/local-extensions.md#mihon-extension-stores).
+Cheddar saves your library, history and downloads on your iPhone. Import CBZ/ZIP archives and image folders from Files, add Cheddar extension repositories, or add any [Mihon extension store](docs/local-extensions.md#mihon-extension-stores).
 
 If you run a [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server) server, **Sync** keeps it and the iPhone alike: library, progress, bookmarks and more, with downloads stored on the server. Cheddar still works fully without it. See [Sync with Suwayomi](docs/sync.md).
 

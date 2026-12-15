@@ -159,4 +159,8 @@ Cheddar would not exist without the open-source work it builds on. Its starting 
 
 ## License
 
-Cheddar is licensed under the [Mozilla Public License 2.0](LICENSE). See [NOTICE](NOTICE.md) for source and asset attribution, and the third-party licenses in [`assets/licenses/`](assets/licenses/), [`third_party/`](third_party/) and [`ios/MihonRuntime/THIRD_PARTY_NOTICES.md`](ios/MihonRuntime/THIRD_PARTY_NOTICES.md).
+The Kuchie-derived source files and modifications covered by the Mozilla Public License are distributed under the [MPL-2.0](LICENSE). The MPL applies on a file-by-file basis; it does not automatically relicense separately licensed third-party components or assets.
+
+Cheddar also includes third-party software and artwork under their own terms. Check [NOTICE](NOTICE.md), the license texts in [`assets/licenses/`](assets/licenses/), [`third_party/`](third_party/) and [`ios/MihonRuntime/THIRD_PARTY_NOTICES.md`](ios/MihonRuntime/THIRD_PARTY_NOTICES.md) before reusing or redistributing individual components. Preserve each component's copyright and license notices.
+
+If you receive a Cheddar iOS release, the corresponding source for that release is available in this repository at the same version tag. See the release page's **Source code and licenses** section for direct links.

@@ -71,15 +71,15 @@ jobs:
       - name: Package the IPA
         run: |
           mkdir -p dist/Payload
-          cp -R build/ios/iphoneos/Runner.app dist/Payload/Kuchie.app
-          (cd dist && zip -qry "Kuchie-$TAG-unsigned.ipa" Payload)
-          shasum -a 256 "dist/Kuchie-$TAG-unsigned.ipa" > "dist/Kuchie-$TAG-unsigned.ipa.sha256"
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/Cheddar.app
+          (cd dist && zip -qry "Cheddar-$TAG-unsigned.ipa" Payload)
+          shasum -a 256 "dist/Cheddar-$TAG-unsigned.ipa" > "dist/Kuchie-$TAG-unsigned.ipa.sha256"
 
       - name: Attach to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Kuchie ${TAG#v}" --generate-notes
+            gh release create "$TAG" --title "Cheddar ${TAG#v}" --generate-notes
           fi
-          gh release upload "$TAG" dist/Kuchie-*-unsigned.ipa* --clobber
+          gh release upload "$TAG" dist/Cheddar-*-unsigned.ipa* --clobber

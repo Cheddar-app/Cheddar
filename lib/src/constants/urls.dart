@@ -6,22 +6,22 @@
 
 /// Project and release destinations. They point at the official repository;
 /// a fork that publishes its own releases overrides them with `--dart-define`.
-abstract final class KuchieLinks {
+abstract final class CheddarLinks {
   static const project = String.fromEnvironment(
-    'KUCHIE_PROJECT_URL',
-    defaultValue: 'https://github.com/kuchie-app/Kuchie',
+    'CHEDDAR_PROJECT_URL',
+    defaultValue: 'https://github.com/kasekruger-png/Cheddar',
   );
   static const releaseNotes = String.fromEnvironment(
-    'KUCHIE_RELEASES_URL',
-    defaultValue: 'https://github.com/kuchie-app/Kuchie/releases',
+    'CHEDDAR_RELEASES_URL',
+    defaultValue: 'https://github.com/kasekruger-png/Cheddar/releases',
   );
   static const latestReleaseApi = String.fromEnvironment(
-    'KUCHIE_RELEASE_API_URL',
+    'CHEDDAR_RELEASE_API_URL',
     defaultValue:
-        'https://api.github.com/repos/kuchie-app/Kuchie/releases/latest',
+        'https://api.github.com/repos/kasekruger-png/Cheddar/releases/latest',
   );
-  static const privacyPolicy = String.fromEnvironment('KUCHIE_PRIVACY_URL');
-  static const translations = String.fromEnvironment('KUCHIE_TRANSLATIONS_URL');
+  static const privacyPolicy = String.fromEnvironment('CHEDDAR_PRIVACY_URL');
+  static const translations = String.fromEnvironment('CHEDDAR_TRANSLATIONS_URL');
 }
 
 enum AppUrls {

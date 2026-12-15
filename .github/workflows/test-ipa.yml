@@ -6,6 +6,12 @@ on:
 permissions:
   contents: write
 
+# Give each manual test build its own concurrency group so another run
+# cannot cancel it through GitHub Actions concurrency handling.
+concurrency:
+  group: cheddar-test-ipa-${{ github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   ios:
     runs-on: macos-26

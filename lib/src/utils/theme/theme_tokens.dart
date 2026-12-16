@@ -36,17 +36,17 @@ class ThemeTokens {
 }
 
 const _indigoDark = ThemeTokens(
-  bg: Color(0xFF0B0D1A),
-  bg2: Color(0xFF11142A),
-  ink: Color(0xFFEEF0FB),
-  muted: Color(0xFF9AA0C4),
-  faint: Color(0xFF6B7099),
-  accent: Color(0xFF959BFC),
-  accent2: Color(0xFF33D6FF),
+  bg: Color(0xFF0A0A0A),
+  bg2: Color(0xFF151515),
+  ink: Color(0xFFFFF7E8),
+  muted: Color(0xFFB8AA96),
+  faint: Color(0xFF786A57),
+  accent: Color(0xFFFF9F1C),
+  accent2: Color(0xFFFFD166),
   danger: Color(0xFFFF6B6B),
-  border: Color(0x14FFFFFF), // --panel-brd: white @ 0.08
-  onAccent: Color(0xFF0A0A12),
-  accentFill: Color(0xFF46459D),
+  border: Color(0x1AFFFFFF),
+  onAccent: Color(0xFF17100A),
+  accentFill: Color(0xFF704000),
 );
 const _carbonDark = ThemeTokens(
   bg: Color(0xFF08100E),
@@ -207,17 +207,17 @@ const _royalDark = ThemeTokens(
 );
 
 const _indigoLight = ThemeTokens(
-  bg: Color(0xFFEEECF9),
-  bg2: Color(0xFFFFFBFD),
-  ink: Color(0xFF191B28),
-  muted: Color(0xFF5C5D6F),
-  faint: Color(0xFF7F8090),
-  accent: Color(0xFF5351D4),
-  accent2: Color(0xFF00758D),
+  bg: Color(0xFFFFF5E5),
+  bg2: Color(0xFFFFFCF6),
+  ink: Color(0xFF21180D),
+  muted: Color(0xFF66533D),
+  faint: Color(0xFF8A745B),
+  accent: Color(0xFFB85C00),
+  accent2: Color(0xFF8A4B08),
   danger: Color(0xFFAE2F34),
-  border: Color(0xFFD7D6E4), // --panel-brd
+  border: Color(0xFFE8D8C2),
   onAccent: Color(0xFFFFFFFF),
-  accentBg: Color(0xFFE2DFFF),
+  accentBg: Color(0xFFFFE0B2),
 );
 const _carbonLight = ThemeTokens(
   bg: Color(0xFFE4F1EC),

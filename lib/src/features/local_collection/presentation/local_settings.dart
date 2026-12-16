@@ -776,31 +776,31 @@ class _LocalAboutState extends ConsumerState<_LocalAbout> {
                   : null,
               onTap: _checkForUpdates,
             ),
-            if (KuchieLinks.releaseNotes.isNotEmpty)
+            if (CheddarLinks.releaseNotes.isNotEmpty)
               SettingsGroupRow(
                 icon: FluentIcons.sparkle_24_regular,
                 title: l10n.whatsNew,
                 trailing: _chevron,
-                onTap: () => open(KuchieLinks.releaseNotes),
+                onTap: () => open(CheddarLinks.releaseNotes),
               ),
           ],
         ),
         const SizedBox(height: 16),
         SettingsGroupCard(
           children: [
-            if (KuchieLinks.project.isNotEmpty)
+            if (CheddarLinks.project.isNotEmpty)
               SettingsGroupRow(
                 icon: FluentIcons.code_24_regular,
                 title: l10n.githubKuchie,
                 trailing: _chevron,
-                onTap: () => open(KuchieLinks.project),
+                onTap: () => open(CheddarLinks.project),
               ),
-            if (KuchieLinks.privacyPolicy.isNotEmpty)
+            if (CheddarLinks.privacyPolicy.isNotEmpty)
               SettingsGroupRow(
                 icon: FluentIcons.shield_24_regular,
                 title: l10n.privacyPolicy,
                 trailing: _chevron,
-                onTap: () => open(KuchieLinks.privacyPolicy),
+                onTap: () => open(CheddarLinks.privacyPolicy),
               ),
             SettingsGroupRow(
               icon: FluentIcons.document_24_regular,

@@ -155,13 +155,13 @@ class _LocalMoreScreenState extends ConsumerState<LocalMoreScreen> {
         FluentIcons.share_ios_24_regular,
         localText(context, 'Share', 'Bagikan'),
         () => SharePlus.instance.share(
-          ShareParams(uri: Uri.parse(KuchieLinks.project), title: 'Kuchie'),
+          ShareParams(uri: Uri.parse(CheddarLinks.project), title: 'Cheddar'),
         ),
       ),
       _moreRow(
         FluentIcons.question_circle_24_regular,
         context.l10n.help,
-        () => openInAppWebView(context, '${KuchieLinks.project}#readme'),
+        () => openInAppWebView(context, '${CheddarLinks.project}#readme'),
       ),
       _moreRow(
         FluentIcons.info_24_regular,

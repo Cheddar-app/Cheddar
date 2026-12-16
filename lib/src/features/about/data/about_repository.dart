@@ -43,7 +43,7 @@ class AboutRepository {
     required this.client,
     required this.packageInfo,
     this.isServerHosted,
-    this.releaseApiUrl = KuchieLinks.latestReleaseApi,
+    this.releaseApiUrl = CheddarLinks.latestReleaseApi,
   });
 
   final String releaseApiUrl;

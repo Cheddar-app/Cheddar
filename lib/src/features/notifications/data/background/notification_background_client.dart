@@ -379,7 +379,7 @@ mutation NotifEnqueue($ids: [Int!]!) {
 
   /// Public GitHub release version and page; null on failure.
   Future<({String version, String url})?> fetchLatestRelease({
-    String releaseApiUrl = KuchieLinks.latestReleaseApi,
+    String releaseApiUrl = CheddarLinks.latestReleaseApi,
   }) async {
     if (isGooglePlayBuild || releaseApiUrl.isEmpty) return null;
     try {

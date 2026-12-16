@@ -22,7 +22,7 @@ enum AppTheme {
   /// (accent, accent2) for the picker swatch.
   (Color, Color) get swatch => switch (this) {
         AppTheme.indigoNight =>
-          (const Color(0xFF7C7BFF), const Color(0xFF33D6FF)),
+          (const Color(0xFFFF9F1C), const Color(0xFFFFD166)),
         AppTheme.carbon => (const Color(0xFF19E6B0), const Color(0xFF22D3EE)),
         AppTheme.plum => (const Color(0xFFFF5DB1), const Color(0xFFFF9F5C)),
         AppTheme.custom =>
@@ -52,7 +52,7 @@ enum AppTheme {
 
 extension AppThemeLabel on AppTheme {
   String label(BuildContext context) => switch (this) {
-        AppTheme.indigoNight => context.l10n.appThemeIndigoNight,
+        AppTheme.indigoNight => 'Cheddar',
         AppTheme.carbon => context.l10n.appThemeCarbon,
         AppTheme.plum => context.l10n.appThemePlum,
         AppTheme.custom => context.l10n.appThemeCustom,

@@ -1,9 +1,9 @@
 import 'urls.dart';
 
 const isGooglePlayBuild = bool.fromEnvironment(
-  'KUCHIE_GOOGLE_PLAY',
-  defaultValue: false,
+  'CHEDDAR_GOOGLE_PLAY',
+  defaultValue: bool.fromEnvironment('KUCHIE_GOOGLE_PLAY'),
 );
 
 const supportsClientReleaseChecks =
-    !isGooglePlayBuild && KuchieLinks.latestReleaseApi != '';
+    !isGooglePlayBuild && CheddarLinks.latestReleaseApi != '';

@@ -35,8 +35,8 @@ void appUpdateDialog({
     return;
   }
   final releaseUrl = url ??
-      ((!isServerUpdate && KuchieLinks.releaseNotes.isNotEmpty)
-          ? KuchieLinks.releaseNotes
+      ((!isServerUpdate && CheddarLinks.releaseNotes.isNotEmpty)
+          ? CheddarLinks.releaseNotes
           : null);
   showDialog(
     context: context,

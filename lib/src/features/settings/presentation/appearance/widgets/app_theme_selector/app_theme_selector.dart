@@ -164,7 +164,7 @@ class CustomColorTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colorInt = ref.watch(customThemeColorProvider) ?? 0xFF7C7BFF;
+    final colorInt = ref.watch(customThemeColorProvider) ?? 0xFFFF9F1C;
     final color = Color(colorInt);
     return ListTile(
       title: Text(context.l10n.customColor),

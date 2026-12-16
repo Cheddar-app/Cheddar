@@ -302,8 +302,8 @@ class MoreScreen extends ConsumerWidget {
                     context.l10n.share,
                     () => SharePlus.instance.share(
                       ShareParams(
-                        uri: Uri.parse(KuchieLinks.project),
-                        title: 'Kuchie',
+                        uri: Uri.parse(CheddarLinks.project),
+                        title: 'Cheddar',
                       ),
                     ),
                   ),

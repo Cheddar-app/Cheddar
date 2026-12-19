@@ -7,7 +7,6 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:pointycastle/digests/sha256.dart';
@@ -20,6 +19,7 @@ import '../../sync/domain/sync_records.dart'
     show ChapterState, SeriesMeta, categoryKey;
 import 'local_cover_thumbnail.dart';
 import 'shinigami_id_migration.dart';
+import 'local_catalog_database.dart';
 
 const _maxPages = 4000;
 const _maxPageBytes = 64 * 1024 * 1024;
@@ -435,12 +435,7 @@ class LocalCatalog {
     await _pages.create(recursive: true);
     await _imports.create(recursive: true);
     final database = _CatalogDatabase(
-      NativeDatabase.createInBackground(
-        File(p.join(_root.path, 'catalog.sqlite')),
-        // Background sync runs in its own isolate: wait for its lock instead
-        // of failing a commit.
-        setup: (database) => database.execute('PRAGMA busy_timeout = 10000'),
-      ),
+      createLocalCatalogExecutor(p.join(_root.path, 'catalog.sqlite')),
     );
     try {
       await _recover(database);

@@ -17,8 +17,8 @@ import '../../../utils/versioned_file_image.dart';
 import '../../sync/domain/sync_change.dart';
 import '../../sync/domain/sync_records.dart'
     show ChapterState, SeriesMeta, categoryKey;
-import 'local_cover_thumbnail.dart';
 import 'local_catalog_database.dart';
+import 'local_cover_thumbnail.dart';
 import 'shinigami_id_migration.dart';
 
 const _maxPages = 4000;

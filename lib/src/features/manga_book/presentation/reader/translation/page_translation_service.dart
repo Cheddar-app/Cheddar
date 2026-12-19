@@ -881,14 +881,14 @@ class PageTranslationService {
     String? source, [
     String? engineTag,
   ]) {
-    var hash = 0xcbf29ce484222325;
+    var hash = BigInt.parse('cbf29ce484222325', radix: 16);
+    final prime = BigInt.parse('100000001b3', radix: 16);
+    final mask = (BigInt.one << 64) - BigInt.one;
     final engine = engineTag == null ? '' : '$engineTag#';
     for (final byte in utf8.encode('$engine${source ?? ''}>$target|$page')) {
-      hash ^= byte;
-      // Wraps at 64 bits on the device.
-      hash *= 0x100000001b3;
+      hash = ((hash ^ BigInt.from(byte)) * prime) & mask;
     }
-    return '${hash.toRadixString(16).replaceAll('-', 'n')}-$target';
+    return '${hash.toRadixString(16)}-$target';
   }
 }
 

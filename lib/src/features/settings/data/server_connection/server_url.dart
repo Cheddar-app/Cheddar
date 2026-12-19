@@ -22,9 +22,7 @@ import '../../../auth/data/auth_credentials_store.dart';
 import '../../../local_collection/data/local_collection_platform.dart';
 import '../../../offline/data/background/background_download_controller_shim.dart';
 import 'basic_auth_credentials.dart';
-import 'hosted_base_uri.dart';
 import 'server_port.dart';
-import 'web_default_server_url.dart';
 
 part 'server_url.g.dart';
 
@@ -154,14 +152,11 @@ class ServerLanUrl extends _$ServerLanUrl
   }
 }
 
-String webInitialServerUrl() {
-  final candidate = webDefaultServerUrl(readHostedBaseUri());
-  final parsed = Uri.tryParse(candidate);
-  if (parsed != null && parsed.hasScheme && parsed.host.isNotEmpty) {
-    return candidate;
-  }
-  return Uri.base.origin;
-}
+/// A hosted Cheddar web app is not itself a Suwayomi server. Only use a
+/// server URL explicitly supplied at build time; otherwise leave the field
+/// empty so the app never probes its own GitHub Pages origin as an API.
+String webInitialServerUrl() =>
+    const String.fromEnvironment('CHEDDAR_SERVER_URL').trim();
 
 /// Trims the address and drops one trailing slash; blank input clears it.
 String? normaliseServerUrl(String? value) {

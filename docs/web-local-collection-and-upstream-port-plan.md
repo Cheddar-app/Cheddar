@@ -45,5 +45,7 @@ Release notes identify these changes:
 - Keep MPL-2.0 notices, upstream attribution, and third-party notices intact.
 
 ## Status
-- Planning/audit only. No runtime code has been changed by this document.
+- Web server URL fix committed: the hosted Cheddar page is no longer auto-selected as a Suwayomi API server. An optional `CHEDDAR_SERVER_URL` build-time value can still preconfigure a real server.
+- Browser Local Collection remains unimplemented. The current catalog and related services are deeply coupled to `dart:io` files/directories; enabling it with a platform flag alone would break at runtime.
+- Next required work is the storage-boundary refactor and IndexedDB-backed browser implementation described above. Do not advertise Local Collection as working on web until its end-to-end tests pass.
 - The feature branch is intentionally isolated from `main`.

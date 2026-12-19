@@ -44,8 +44,10 @@ import '../../auth/data/ui_login_token_rejected.dart';
 import '../../auth/presentation/sign_in_action.dart';
 import '../../local_collection/data/local_collection_platform.dart';
 import '../../local_collection/presentation/local_ui.dart';
+import '../../settings/data/server_connection/hosted_base_uri.dart';
 import '../../settings/data/server_connection/server_port.dart';
 import '../../settings/data/server_connection/server_url.dart';
+import '../../settings/data/server_connection/web_default_server_url.dart';
 import '../../settings/presentation/appearance/widgets/app_theme_selector/app_theme_selector.dart';
 import '../../settings/presentation/connection/custom_headers_section.dart';
 import '../../settings/widgets/app_theme_mode_tile/app_theme_mode_tile.dart';
@@ -706,10 +708,16 @@ class ServerStep extends HookConsumerWidget {
     final preferences = ref.watch(sharedPreferencesProvider);
     final urlController = useTextEditingController(
       text:
-          preferences.getString('${host.prefix}.urlDraft') ??
           () {
+            final draft = preferences.getString('${host.prefix}.urlDraft');
+            // Discard drafts saved by older web builds that prefilled the
+            // GitHub Pages URL. The static app host cannot serve GraphQL.
+            if (isHostedAppUrl(draft, readHostedBaseUri())) return '';
+            if (draft != null) return draft;
             final stored = ref.read(serverExternalUrlProvider);
-            return (stored == null || stored == DBKeys.serverUrl.initial)
+            return (stored == null ||
+                    stored == DBKeys.serverUrl.initial ||
+                    isHostedAppUrl(stored, readHostedBaseUri()))
                 ? ''
                 : stored;
           }(),

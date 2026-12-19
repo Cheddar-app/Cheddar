@@ -15,3 +15,16 @@ String webDefaultServerUrl(String baseUri) {
   if (path.isEmpty || path == '/') return uri.origin;
   return '${uri.origin}$path';
 }
+
+/// Whether [candidate] points back to the hosted Cheddar web app itself.
+///
+/// Old onboarding drafts can survive an app update. Treating the Pages URL as
+/// a Suwayomi endpoint causes GraphQL requests to hit the static web host.
+bool isHostedAppUrl(String? candidate, String hostedBaseUri) {
+  final value = candidate?.trim() ?? '';
+  final hosted = hostedBaseUri.trim();
+  if (value.isEmpty || hosted.isEmpty) return false;
+  final candidateBase = webDefaultServerUrl(value);
+  final hostedBase = webDefaultServerUrl(hosted);
+  return candidateBase == hostedBase;
+}

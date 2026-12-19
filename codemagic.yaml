@@ -1,0 +1,56 @@
+workflows:
+  cheddar-ios-unsigned:
+    name: Cheddar iOS unsigned IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      flutter: 3.47.9
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Generate Flutter code
+        script: tool/bootstrap
+
+      - name: Install Java 21
+        script: brew install openjdk@21
+
+      - name: Prepare the embedded Mihon runtime
+        script: |
+          export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ios/MihonRuntime/prepare.sh
+
+      - name: Generate iOS build configuration
+        script: flutter build ios --release --config-only --no-codesign
+
+      - name: Build iPhone app without code signing
+        script: |
+          xcodebuild \
+            -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        script: |
+          APP="build/ios/DerivedData/Build/Products/Release-iphoneos/Runner.app"
+          test -d "$APP"
+          test -f "$APP/Frameworks/OpenJDKRuntime.framework/OpenJDKRuntime"
+          test -f "$APP/CheddarMihonRuntime/KuchieExtensionRuntime.jar"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/Cheddar.app
+          (cd dist && zip -qry "Cheddar-unsigned.ipa" Payload)
+          shasum -a 256 "dist/Cheddar-unsigned.ipa" > "dist/Cheddar-unsigned.ipa.sha256"
+
+    artifacts:
+      - dist/*.ipa
+      - dist/*.sha256
+      - /tmp/xcodebuild_logs/*.log
